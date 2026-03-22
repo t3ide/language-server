@@ -1,0 +1,34 @@
+services:
+  -
+    class: T3IDE\LanguageServer\PhpStan\Type\RequestResultTypeResolver
+  -
+    class: T3IDE\LanguageServer\PhpStan\Type\ClientSessionDynamicReturnTypeExtension
+    arguments:
+        clientSessionGetAttributeMapping: %languageServer.clientSessionGetAttributeMapping%
+    tags:
+      - phpstan.broker.dynamicMethodReturnTypeExtension
+  -
+    class: T3IDE\LanguageServer\PhpStan\Type\RequestDynamicReturnTypeExtension
+    arguments:
+        requestGetAttributeMapping: %languageServer.requestGetAttributeMapping%
+    tags:
+      - phpstan.broker.dynamicMethodReturnTypeExtension
+  -
+    class: T3IDE\LanguageServer\PhpStan\Type\RpcClientProxyRequestDynamicReturnTypeExtension
+    tags:
+      - phpstan.broker.dynamicMethodReturnTypeExtension
+parameters:
+    languageServer:
+      clientSessionGetAttributeMapping:
+        lsp.initialized: bool
+        lsp.requestTracker: T3IDE\LanguageServer\Core\Request\RequestTracker
+        lsp.serverInfo: T3IDE\LanguageServerProtocol\Structure\ServerInfo
+        lsp.workspace: T3IDE\LanguageServer\Core\Workspace\Workspace
+
+      requestGetAttributeMapping:
+        initialized: bool
+parametersSchema:
+    languageServer: structure([
+        clientSessionGetAttributeMapping: arrayOf(string())
+        requestGetAttributeMapping: arrayOf(string())
+    ])

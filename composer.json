@@ -1,0 +1,79 @@
+{
+    "name": "t3ide/language-server",
+    "type": "library",
+    "description": "Language Server Protocol runtime and infrastructure for PHP",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Teddytrombone",
+            "email": "github@tmk-stgeorgen.at"
+        }
+    ],
+    "require": {
+        "amphp/socket": "^2.3",
+        "psr/http-message": "^2.0",
+        "psr/log": "^3.0",
+        "symfony/uid": "^7.2",
+        "t3ide/language-server-protocol": "^1.0 || dev-main"
+    },
+    "require-dev": {
+        "amphp/phpunit-util": "^3.0",
+        "ergebnis/composer-normalize": "^2.47",
+        "friendsofphp/php-cs-fixer": "3.86",
+        "nette/php-generator": "^4.2",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9",
+        "headercat/phpstan-extension-ide-helper": "^2.1"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../language-server-protocol",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "T3IDE\\LanguageServer\\": "lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "T3IDE\\LanguageServer\\PhpStan\\": "phpstan/",
+            "T3IDE\\LanguageServer\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "phpstan": {
+            "includes": [
+                "extension.neon"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "ergebnis/composer-normalize": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "build": [
+            "@composer generate",
+            "@composer fix"
+        ],
+        "fix": "@php vendor/bin/php-cs-fixer fix",
+        "generate": [
+            "rm -Rf ./lib/Event/Notifications",
+            "@php generator/generate.php"
+        ],
+        "integrate": [
+            "./vendor/bin/phpunit",
+            "./vendor/bin/phpstan analyze"
+        ]
+    }
+}

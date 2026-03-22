@@ -1,0 +1,8 @@
+.php-cs-fixer.cache
+.phpunit.result.cache
+composer.lock
+vendor
+
+flow
+log
+test-*.php
